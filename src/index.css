@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-obsidian: #06070a;
+    --bg-charcoal: #0b0e14;
+    --bg-navy: #111622;
+    --accent-crimson: #e50914;
+    --accent-blue: #3b82f6;
+    --accent-orange: #f97316;
+  }
+
+  html {
+    background-color: #06070a;
+    color: #f1f5f9;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html[data-theme='light'] {
+    background-color: #f8fafc;
+    color: #090b10;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #06070a;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html[data-theme='light'] body {
+    background-color: #f8fafc;
+    color: #090b10;
+  }
+
+  ::selection {
+    background: rgba(59, 130, 246, 0.35);
+    color: #ffffff;
+  }
+}
+
+.font-display {
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-geometric {
+  font-family: 'Poppins', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Hide native cursor when custom glowing dot cursor is active */
+html.custom-cursor-enabled,
+html.custom-cursor-enabled * {
+  cursor: none !important;
+}
+
+/* Glassmorphism surface */
+.glass-panel {
+  background: rgba(13, 18, 30, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.glass-card {
+  background: linear-gradient(155deg, rgba(20, 27, 45, 0.86) 0%, rgba(10, 13, 22, 0.94) 100%);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 12px 32px rgba(0, 0, 0, 0.38);
+}
+
+/* White (Light) Theme Overrides */
+html[data-theme='light'] .theme-shell {
+  background-color: #f8fafc !important;
+  color: #090b10 !important;
+}
+
+html[data-theme='light'] .glass-panel {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme='light'] .glass-card {
+  background: linear-gradient(155deg, #ffffff 0%, #f1f5f9 100%);
+  border: 1px solid rgba(15, 23, 42, 0.11);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+html[data-theme='light'] .theme-shell header {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(18px);
+  border-color: rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+}
+
+html[data-theme='light'] .theme-shell footer {
+  background-color: #f1f5f9 !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+html[data-theme='light'] .theme-shell .text-white:not(.bg-blue-600):not(.bg-\[\#e50914\]):not(.keep-white),
+html[data-theme='light'] .theme-shell .text-slate-100,
+html[data-theme='light'] .theme-shell .text-slate-200 {
+  color: #090b10 !important;
+}
+
+html[data-theme='light'] .theme-shell .bg-blue-600,
+html[data-theme='light'] .theme-shell .bg-\[\#e50914\] {
+  color: #ffffff !important;
+}
+
+html[data-theme='light'] .theme-shell .text-slate-300 {
+  color: #334155 !important;
+}
+
+html[data-theme='light'] .theme-shell .text-slate-400,
+html[data-theme='light'] .theme-shell .text-slate-500 {
+  color: #475569 !important;
+}
+
+html[data-theme='light'] .theme-shell .text-orange-300,
+html[data-theme='light'] .theme-shell .text-orange-400 {
+  color: #c2410c !important;
+}
+
+html[data-theme='light'] .theme-shell .text-blue-300,
+html[data-theme='light'] .theme-shell .text-blue-400 {
+  color: #1d4ed8 !important;
+}
+
+html[data-theme='light'] .theme-shell .text-emerald-300,
+html[data-theme='light'] .theme-shell .text-emerald-400 {
+  color: #047857 !important;
+}
+
+html[data-theme='light'] .theme-shell .text-sky-400 {
+  color: #0369a1 !important;
+}
+
+html[data-theme='light'] .theme-shell [class*='border-white/'] {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+html[data-theme='light'] .theme-shell .bg-white\/5,
+html[data-theme='light'] .theme-shell .bg-white\/10,
+html[data-theme='light'] .theme-shell .bg-white\/\[0\.02\],
+html[data-theme='light'] .theme-shell .bg-white\/\[0\.03\],
+html[data-theme='light'] .theme-shell .bg-white\/\[0\.04\],
+html[data-theme='light'] .theme-shell .bg-white\/\[0\.08\],
+html[data-theme='light'] .theme-shell .bg-\[\#080c15\],
+html[data-theme='light'] .theme-shell .bg-\[\#0a0e18\]\/90,
+html[data-theme='light'] .theme-shell .bg-\[\#070a12\] {
+  background-color: rgba(15, 23, 42, 0.045) !important;
+}
+
+html[data-theme='light'] .theme-shell .bg-white {
+  background-color: #090b10 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme='light'] .theme-shell .bg-white svg {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+html[data-theme='light'] .theme-shell .explore-card {
+  background: linear-gradient(155deg, #ffffff 0%, #f1f5f9 100%) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+html[data-theme='light'] .theme-shell .top-pick-rank {
+  -webkit-text-stroke: 2px rgba(15, 23, 42, 0.28) !important;
+}
+
+/* Hide scrollbars on horizontal carousels while preserving scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom sleek page scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #06070a;
+}
+
+html[data-theme='light'] ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+html[data-theme='light'] ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
