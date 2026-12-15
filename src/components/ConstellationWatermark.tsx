@@ -44,13 +44,13 @@ export function ConstellationWatermark({ theme }: ConstellationWatermarkProps) {
   }, [prefersReduced, pointerX, pointerY]);
 
   const isDark = theme === 'dark';
-  const strokeMain = isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(15, 23, 42, 0.12)';
-  const strokeHighlight = isDark ? 'rgba(255, 255, 255, 0.4)' : 'rgba(15, 23, 42, 0.32)';
-  const strokeAccent = isDark ? 'rgba(255, 255, 255, 0.24)' : 'rgba(15, 23, 42, 0.2)';
-  const strokeBlue = isDark ? 'rgba(255, 255, 255, 0.2)' : 'rgba(15, 23, 42, 0.18)';
-  const fillSoft = isDark ? 'rgba(255, 255, 255, 0.02)' : 'rgba(15, 23, 42, 0.02)';
-  const ringStroke = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(15, 23, 42, 0.08)';
-  const dotColor = isDark ? 'rgba(255, 255, 255, 0.45)' : 'rgba(15, 23, 42, 0.35)';
+  const strokeMain = isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(37, 99, 235, 0.20)';
+  const strokeHighlight = isDark ? 'rgba(255, 255, 255, 0.4)' : 'rgba(225, 29, 72, 0.38)';
+  const strokeAccent = isDark ? 'rgba(255, 255, 255, 0.24)' : 'rgba(225, 29, 72, 0.28)';
+  const strokeBlue = isDark ? 'rgba(255, 255, 255, 0.2)' : 'rgba(59, 130, 246, 0.28)';
+  const fillSoft = isDark ? 'rgba(255, 255, 255, 0.02)' : 'rgba(59, 130, 246, 0.03)';
+  const ringStroke = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(99, 102, 241, 0.14)';
+  const dotColor = isDark ? 'rgba(255, 255, 255, 0.45)' : 'rgba(225, 29, 72, 0.38)';
 
   return (
     <div

@@ -46,22 +46,40 @@ export function EducationExperienceSection() {
 
         {/* Academic Progression Corridor */}
         <div className="glass-panel mt-7 flex flex-col items-stretch justify-between gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:px-6">
-          {[...EDUCATION_LIST].reverse().map((edu, idx, arr) => (
-            <div key={edu.id} className="flex flex-1 items-center gap-3">
-              <div className="min-w-0 flex-1">
-                <p className="font-mono-code text-[10px] uppercase tracking-wider text-slate-400">
-                  {edu.period}
-                </p>
-                <p className="truncate text-sm font-bold text-white">{edu.institution}</p>
-                <p className="font-mono-code text-[11px] text-orange-400">
-                  {edu.scoreLabel}: {edu.scoreValue}
-                </p>
+          {[...EDUCATION_LIST].reverse().map((edu, idx, arr) => {
+            const isActive = edu.id === 'aditya-university';
+            return (
+              <div key={edu.id} className="flex flex-1 items-center gap-3">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {isActive ? (
+                      <span className="relative flex h-2.5 w-2.5">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+                      </span>
+                    ) : (
+                      <span className="h-2 w-2 rounded-full bg-slate-500/70" />
+                    )}
+                    <p className="font-mono-code text-[10px] uppercase tracking-wider text-slate-400">
+                      {edu.period}
+                    </p>
+                    {isActive && (
+                      <span className="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-mono-code text-[9px] font-bold uppercase tracking-wider text-emerald-400">
+                        Active • B.Tech CSE
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-1 truncate text-sm font-bold text-white">{edu.institution}</p>
+                  <p className="font-mono-code text-[11px] text-orange-400">
+                    {edu.scoreLabel}: {edu.scoreValue}
+                  </p>
+                </div>
+                {idx < arr.length - 1 && (
+                  <div className="hidden h-[1px] flex-1 border-t border-dashed border-white/25 sm:block" />
+                )}
               </div>
-              {idx < arr.length - 1 && (
-                <div className="hidden h-[1px] flex-1 border-t border-dashed border-white/25 sm:block" />
-              )}
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">

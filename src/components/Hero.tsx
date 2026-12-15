@@ -86,6 +86,14 @@ export function Hero({
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
+            {/* Open to SDE Internships Badge */}
+            <div className="mb-4">
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-1 font-mono-code text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-300">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+                <span>Open to SDE Internships</span>
+              </span>
+            </div>
+
             {/* P SERIES Badge */}
             <div className="mb-3 inline-flex items-center gap-2">
               <span className="flex h-6 w-6 items-center justify-center rounded bg-[#e50914] font-display text-base leading-none text-white shadow-[0_0_16px_rgba(229,9,20,0.6)]">
@@ -207,6 +215,12 @@ export function Hero({
             <div className="relative flex w-full max-w-md items-end justify-center">
               {!imgError ? (
                 <div className="relative w-full max-w-[440px]">
+                  {theme === 'light' && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-6 rounded-full bg-gradient-to-tr from-blue-500/20 via-purple-400/20 to-rose-400/20 blur-[65px]"
+                    />
+                  )}
                   <img
                     src={
                       theme === 'light' ? '/profile-cutout.png' : PERSONAL_INFO.profileImageUrl
