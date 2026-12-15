@@ -20,11 +20,13 @@ import { Footer } from './components/Footer';
 import { Toast, ToastMessage } from './components/Toast';
 import { GlowingCursor } from './components/GlowingCursor';
 import { ConstellationWatermark } from './components/ConstellationWatermark';
+import { PortfolioAgent } from './components/PortfolioAgent';
 
 export function App() {
   const [stage, setStage] = useState<AppStage>('opening');
   const [activeProfile, setActiveProfile] = useState<ViewerProfileId>('recruiter');
   const [resumeModalOpen, setResumeModalOpen] = useState(false);
+  const [agentOpen, setAgentOpen] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     const saved = window.localStorage.getItem('portfolio-theme');
@@ -144,7 +146,10 @@ export function App() {
           <Navbar
             activeProfile={activeProfile}
             onSelectProfile={handleSelectProfile}
-            onOpenProfileScreen={() => setStage('profile')}
+            onOpenProfileScreen={() => {
+              setAgentOpen(false);
+              setStage('profile');
+            }}
             onOpenResumeModal={() => setResumeModalOpen(true)}
             onNavigateSection={scrollToSection}
             theme={theme}
@@ -167,12 +172,21 @@ export function App() {
           <Footer
             onReplayIntro={() => {
               window.scrollTo({ top: 0 });
+              setAgentOpen(false);
               setStage('opening');
             }}
             onNavigateContact={() => scrollToSection('contact')}
           />
 
           <ResumeModal open={resumeModalOpen} onClose={() => setResumeModalOpen(false)} />
+
+          <PortfolioAgent
+            open={agentOpen}
+            onToggle={setAgentOpen}
+            onNavigateSection={scrollToSection}
+            onOpenResumeModal={() => setResumeModalOpen(true)}
+            theme={theme}
+          />
         </>
       )}
 

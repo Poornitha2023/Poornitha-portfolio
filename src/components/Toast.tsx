@@ -24,7 +24,7 @@ export function Toast({ toast, onDismiss }: ToastProps) {
           transition={{ duration: 0.22 }}
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 right-6 z-50 flex max-w-md items-center gap-3 rounded-xl border border-white/15 bg-[#0f172a]/95 px-4 py-3 text-sm text-slate-100 shadow-2xl backdrop-blur-xl"
+          className="fixed bottom-24 right-5 z-40 flex max-w-md items-center gap-3 rounded-xl border border-white/15 bg-[#0f172a]/95 px-4 py-3 text-sm text-slate-100 shadow-2xl backdrop-blur-xl sm:right-6"
         >
           {toast.tone === 'success' ? (
             <CheckCircle2 className="h-5 w-5 shrink-0 text-blue-400" />
