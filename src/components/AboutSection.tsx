@@ -1,6 +1,19 @@
+import { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { Award, BookOpen, Code2, Cpu, Sparkles, Target } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolio';
+
+function renderBoldHighlights(text: string): ReactNode[] {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, idx) =>
+    part.startsWith('**') && part.endsWith('**') ? (
+      <strong key={idx} className="font-semibold text-white">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      <span key={idx}>{part}</span>
+    )
+  );
+}
 
 interface AboutSectionProps {
   theme?: 'dark' | 'light';
@@ -70,13 +83,15 @@ export function AboutSection({ theme: _theme = 'dark' }: AboutSectionProps) {
                 <span>{PERSONAL_INFO.fullName} • {PERSONAL_INFO.location}</span>
               </div>
 
-              <blockquote className="mt-6 border-l-2 border-[#e50914] pl-5 text-lg font-medium leading-relaxed text-slate-100 sm:text-xl">
-                &ldquo;Passionate about building clean, scalable full-stack web applications and applied machine learning systems backed by strong algorithmic problem solving.&rdquo;
+              <blockquote className="mt-6 border-l-2 border-[#e50914] pl-5 text-base font-medium leading-relaxed text-slate-100 sm:text-lg">
+                {renderBoldHighlights(PERSONAL_INFO.aboutParagraphs[0])}
               </blockquote>
 
-              <p className="mt-5 text-sm leading-relaxed text-slate-300 sm:text-base">
-                {PERSONAL_INFO.aboutParagraphs[2]}
-              </p>
+              <div className="mt-5 space-y-3.5 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+                {PERSONAL_INFO.aboutParagraphs.slice(1).map((paragraph, idx) => (
+                  <p key={idx}>{renderBoldHighlights(paragraph)}</p>
+                ))}
+              </div>
             </div>
 
             <div className="mt-7 space-y-4 border-t border-white/10 pt-6">

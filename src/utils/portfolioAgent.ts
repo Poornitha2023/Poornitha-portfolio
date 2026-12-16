@@ -12,7 +12,7 @@ import {
 } from '../data/portfolio';
 import { ProjectItem, SectionKey } from '../types/portfolio';
 
-export const AGENT_NAME = 'Lyra';
+export const AGENT_NAME = 'Nira';
 export const AGENT_TAGLINE = "Poornitha's Portfolio AI • Constellation Guide";
 
 export type IntentTopic =
@@ -1096,7 +1096,7 @@ export function generatePortfolioReply(
       'who are you',
       'what is your name',
       'your name',
-      'who is lyra',
+      'who is nira',
       'what are you',
       'what can you do',
       'help me',
@@ -1346,6 +1346,11 @@ export function generatePortfolioReply(
       'mysql',
       'mongodb',
       'dbms',
+      'oop',
+      'object oriented',
+      'object-oriented',
+      'rest api',
+      'rest apis',
       'git',
       'vs code',
       'power bi',

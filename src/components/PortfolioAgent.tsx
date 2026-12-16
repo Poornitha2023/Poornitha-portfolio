@@ -49,7 +49,7 @@ function createWelcomeMessage(): ChatMessage {
 }
 
 /** Custom orbital constellation emblem matching ConstellationWatermark */
-export function LyraOrbIcon({ size = 'md' }: { size?: 'sm' | 'md' }) {
+export function NiraOrbIcon({ size = 'md' }: { size?: 'sm' | 'md' }) {
   const gradId = useId();
   const dim = size === 'sm' ? 'h-5 w-5' : 'h-7 w-7';
   return (
@@ -232,7 +232,7 @@ export function PortfolioAgent({
       const reply = generatePortfolioReply(trimmed, context);
       setContext(reply.context);
       const assistantMsg: ChatMessage = {
-        id: `lyra-${Date.now()}`,
+        id: `nira-${Date.now()}`,
         role: 'assistant',
         text: reply.text,
         actions: reply.actions,
@@ -295,7 +295,7 @@ export function PortfolioAgent({
                 : 'border-white/20 bg-[#0d1322]/90 text-white shadow-[0_14px_36px_rgba(0,0,0,0.65),0_0_24px_rgba(59,130,246,0.22)] hover:border-blue-400/60'
             }`}
           >
-            <LyraOrbIcon size="md" />
+            <NiraOrbIcon size="md" />
             <div className="text-left leading-tight">
               <div className="flex items-center gap-1.5">
                 <span className="font-display text-base tracking-[0.1em]">ASK {AGENT_NAME.toUpperCase()}</span>
@@ -339,7 +339,7 @@ export function PortfolioAgent({
             >
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-blue-500/30 bg-gradient-to-br from-[#e50914]/20 via-blue-600/20 to-orange-500/20">
-                  <LyraOrbIcon size="md" />
+                  <NiraOrbIcon size="md" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
@@ -382,8 +382,8 @@ export function PortfolioAgent({
                 <button
                   type="button"
                   onClick={() => onToggle(false)}
-                  title="Close Lyra"
-                  aria-label="Close Lyra assistant"
+                  title={`Close ${AGENT_NAME}`}
+                  aria-label={`Close ${AGENT_NAME} assistant`}
                   className={`rounded-xl border p-2 transition ${
                     isLight
                       ? 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900'

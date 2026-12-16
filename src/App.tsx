@@ -109,7 +109,7 @@ export function App() {
     projects: <ProjectsSection key="projects" />,
     journey: <JourneySection key="journey" />,
     skills: <SkillsSection key="skills" />,
-    experience: <EducationExperienceSection key="experience" />,
+    experience: <EducationExperienceSection key="experience" theme={theme} />,
     certifications: <CertificationsSection key="certifications" />,
     resume: (
       <ResumeSection key="resume" onOpenResumeModal={() => setResumeModalOpen(true)} />

@@ -85,12 +85,18 @@ export interface SkillCategory {
 export interface EducationItem {
   id: string;
   degree: string;
+  milestoneTitle?: string;
   institution: string;
   location: string;
   period: string;
   scoreLabel: string;
   scoreValue: string;
   status?: string;
+  stream?: string;
+  coordinates?: string;
+  documentId?: string;
+  coursework?: string[];
+  accomplishments?: string[];
 }
 
 export interface ExperienceItem {
